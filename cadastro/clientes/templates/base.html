@@ -1,0 +1,42 @@
+<html>
+{% load static %}
+<head>
+	<meta charset="utf-8">
+	<title>mjailton</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="stylesheet" href="{% static 'app/css/style.css' %}">
+</head>
+<body>
+	<div class="conteudo">
+		<div class="base-central">
+			<div class="base-topo">
+				<a href="{% url 'home' %}" class="logo"></a>
+				<div class="base-busca">
+					<form action="{% url 'cliente_lista' %}" method="GET">
+						<input type="text" name="pesquisa" 
+							value="{{ request.GET.pesquisa|default:'' }}" 
+							placeholder="Pesquisar cliente por nome">
+						<input type="submit" value="" class="but">
+					</form>
+				</div>
+			</div>
+			<nav class="menu">
+				<ul>
+					<li><a href="{% url 'home' %}">Home</a></li>
+					<li><a href="{% url 'cliente_cadastro' %}">Novo cliente</a></li>
+					<li><a href="{% url 'cliente_lista' %}">Lista de clientes</a></li>
+					<li><a href="{% url 'cliente_exportar' %}">Exportar Excel</a></li>
+				</ul>
+			</nav>
+
+			{% block content %}
+			{% endblock %}
+		</div>
+		
+		<div class="base-rodape">
+			<p>&copy; mjailton.com.br</p>
+		</div>
+	</div>
+	{% block scripts %}{% endblock %}
+</body>
+</html>

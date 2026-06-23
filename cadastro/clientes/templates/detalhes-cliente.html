@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="base-home">
+	<h1 class="titulo"><span class="cor">Detalhes</span> do cliente</h1>
+	<div class="base-lista base-detalhes">
+		<div class="tabela">
+			<table width="100%" border="0" cellspacing="0" cellpadding="0">
+				<thead>
+					<tr>
+						<th colspan="2" align="left">Dados do cliente</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr class="cor2">
+						<td width="30%"><strong>Nome</strong></td>
+						<td>{{ object.nome }}</td>
+					</tr>
+					<tr class="cor1">
+						<td><strong>Email</strong></td>
+						<td>{{ object.email }}</td>
+					</tr>
+					<tr class="cor2">
+						<td><strong>CEP</strong></td>
+						<td>{{ object.endereco.cep }}</td>
+					</tr>
+					<tr class="cor1">
+						<td><strong>Rua</strong></td>
+						<td>{{ object.endereco.rua }}</td>
+					</tr>
+					<tr class="cor2">
+						<td><strong>Bairro</strong></td>
+						<td>{{ object.endereco.bairro }}</td>
+					</tr>
+					<tr class="cor1">
+						<td><strong>Cidade</strong></td>
+						<td>{{ object.endereco.cidade }}</td>
+					</tr>
+					<tr class="cor2">
+						<td><strong>UF</strong></td>
+						<td>{{ object.endereco.estado }}</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+
+		<div class="acoes-detalhes">
+			<a href="{% url 'cliente_editar' pk=object.id %}" class="btn">Editar</a>
+			<a href="{% url 'cliente_excluir' pk=object.id %}" class="btn excluir">Excluir</a>
+			<a href="{% url 'cliente_lista' %}" class="btn limpar">Voltar</a>
+		</div>
+	</div>
+</div>
+
+{% endblock %}

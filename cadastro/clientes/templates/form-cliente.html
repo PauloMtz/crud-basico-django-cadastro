@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="base-home">
+	<h1 class="titulo">
+		<span class="cor">{% if object %}Atualizar{% else %}Novo{% endif %}</span> cliente
+	</h1>
+	<div class="base-formulario">
+		<form action="" method="POST">
+			{% csrf_token %}
+			<label>Nome</label>
+			<input type="text" name="nome" value="{{ form.nome.value|default:'' }}" 
+				placeholder="Insira o nome">
+
+			<div class="col">
+				<label>Email</label>
+				<input type="text" name="email" value="{{ form.email.value|default:'' }}" 
+					placeholder="Insira o email">
+			</div>
+
+			<div class="col">
+				<label>CEP</label>
+				<input type="text" name="cep" id="cep" size="10" maxlength="9" 
+					value="{{ endereco_form.cep.value|default:'' }}" 
+					onblur="pesquisacep(this.value);">
+			</div>
+
+			<div class="col">
+				<label>Rua</label>
+				<input type="text" name="rua" id="rua" 
+					value="{{ endereco_form.rua.value|default:'' }}" 
+					placeholder="Informe a rua">
+			</div>
+
+			<div class="col">
+				<label>Bairro</label>
+				<input type="text" name="bairro" id="bairro" 
+					value="{{ endereco_form.bairro.value|default:'' }}" 
+					placeholder="Informe o bairro">
+			</div>
+
+			<div class="col">
+				<label>Cidade</label>
+				<input type="text" name="cidade" id="cidade" 
+					value="{{ endereco_form.cidade.value|default:'' }}" 
+					placeholder="Informe a cidade">
+			</div>
+
+			<div class="col">
+				<label>Estado</label>
+				<input type="text" name="estado" id="uf" 
+					value="{{ endereco_form.estado.value|default:'' }}" 
+					placeholder="Informe o estado">
+			</div>
+
+			<input type="submit" 
+				value="{% if object %}Atualizar{% else %}Cadastrar{% endif %}" 
+				class="btn">
+			<a href="{% url 'cliente_lista' %}" class="btn limpar">Cancelar</a>
+		</form>
+	</div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'app/js/pesquisa-cep.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="base-home modal-exclusao-area">
+	<div class="modal-exclusao">
+		<h1 class="titulo"><span class="cor">Excluir</span> cliente</h1>
+		<form action="" method="POST">
+			{% csrf_token %}
+			<p class="modal-exclusao-texto">
+				Deseja realmente excluir o cliente <strong>{{ object.nome }}</strong>?
+			</p>
+			<div class="modal-exclusao-acoes">
+				<input type="submit" value="Confirmar exclusão" class="btn">
+				<a href="{% url 'cliente_lista' %}" class="btn limpar">Cancelar</a>
+			</div>
+		</form>
+	</div>
+</div>
+
+{% endblock %}
